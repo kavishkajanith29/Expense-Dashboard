@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { SHEET_TABS, SHEET_ID } from '../config.js';
+import { SHEET_ID } from '../config.js';
 import { useSheetData } from '../hooks/useSheetData.js';
 import MonthSelector from '../components/ui/MonthSelector.jsx';
 import SummaryCards from '../components/ui/SummaryCards.jsx';
@@ -13,33 +13,58 @@ import TransactionTable from '../components/tables/TransactionTable.jsx';
 import { formatMonthLabel } from '../utils/format.js';
 import { RefreshCw, Moon, Sun, BarChart2 } from 'lucide-react';
 
+
+// ✅ Get current month in SAME format as Google Sheet: "26 May"
+function getCurrentMonth() {
+  const now = new Date();
+  const yearShort = now.getFullYear().toString().slice(-2);
+  const monthName = now.toLocaleString('default', { month: 'long' });
+  return `${yearShort} ${monthName}`;
+}
+
 export default function Dashboard({ darkMode, setDarkMode }) {
-  // Default to most recent month
-  const [selectedMonth, setSelectedMonth] = useState(SHEET_TABS[SHEET_TABS.length - 1]);
+
+  // ✅ default = current month (no SHEET_TABS anymore)
+  const [selectedMonth, setSelectedMonth] = useState(getCurrentMonth());
+
   const [activeTab, setActiveTab] = useState('overview');
-  const { data, loading, error, reload } = useSheetData(
-    SHEET_ID !== 'YOUR_GOOGLE_SHEET_ID_HERE' ? selectedMonth : null
-  );
 
   const notConfigured = SHEET_ID === 'YOUR_GOOGLE_SHEET_ID_HERE';
 
+  const { data, loading, error, reload } = useSheetData(
+    !notConfigured ? selectedMonth : null
+  );
+
   return (
     <div className="min-h-screen bg-cream-100 dark:bg-ink-900 transition-colors duration-300">
+
       {/* Header */}
       <header className="bg-white dark:bg-ink-800 border-b border-gray-100 dark:border-gray-700/50 sticky top-0 z-30 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 bg-ink-900 dark:bg-white rounded-lg flex items-center justify-center">
               <BarChart2 size={16} className="text-white dark:text-ink-900" />
             </div>
             <div>
-              <h1 className="font-display text-lg text-ink-900 dark:text-white leading-none">Finance</h1>
-              <p className="text-xs text-gray-400 leading-none">Personal Dashboard</p>
+              <h1 className="font-display text-lg text-ink-900 dark:text-white leading-none">
+                Finance
+              </h1>
+              <p className="text-xs text-gray-400 leading-none">
+                Personal Dashboard
+              </p>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
-            <MonthSelector selected={selectedMonth} onChange={setSelectedMonth} />
+
+            {/* ✅ Calendar Month Selector */}
+            <MonthSelector
+              selected={selectedMonth}
+              onChange={setSelectedMonth}
+            />
+
+            {/* Refresh */}
             <button
               onClick={reload}
               disabled={loading || notConfigured}
@@ -47,6 +72,8 @@ export default function Dashboard({ darkMode, setDarkMode }) {
             >
               <RefreshCw size={15} className={loading ? 'animate-spin' : ''} />
             </button>
+
+            {/* Dark mode */}
             <button
               onClick={() => setDarkMode(!darkMode)}
               className="p-2 rounded-xl text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
@@ -58,15 +85,18 @@ export default function Dashboard({ darkMode, setDarkMode }) {
       </header>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
         {/* Month headline */}
         <div>
           <h2 className="font-display text-3xl text-ink-900 dark:text-white">
             {formatMonthLabel(selectedMonth)}
           </h2>
-          <p className="text-sm text-gray-400 mt-0.5">Financial overview</p>
+          <p className="text-sm text-gray-400 mt-0.5">
+            Financial overview
+          </p>
         </div>
 
-        {/* Setup banner */}
+        {/* Setup warning */}
         {notConfigured && <SetupBanner />}
 
         {/* Error */}
@@ -93,8 +123,10 @@ export default function Dashboard({ darkMode, setDarkMode }) {
           ))}
         </div>
 
+        {/* Loading */}
         {loading && <LoadingState />}
 
+        {/* Overview */}
         {!loading && data && activeTab === 'overview' && (
           <>
             <SummaryCards data={data} />
@@ -106,6 +138,7 @@ export default function Dashboard({ darkMode, setDarkMode }) {
           </>
         )}
 
+        {/* Transactions */}
         {!loading && data && activeTab === 'transactions' && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <TransactionTable
@@ -139,6 +172,7 @@ export default function Dashboard({ darkMode, setDarkMode }) {
             <p className="text-sm">Try selecting a different month</p>
           </div>
         )}
+
       </main>
     </div>
   );

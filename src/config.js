@@ -12,18 +12,6 @@ export const SHEET_ID = "1CrySRwe1QosLOit0bRBRmV0SylNdPwf-W8dE3vE90WI";
 // Format: "YY MonthName" e.g. "26 April"
 // The app will auto-detect sheet names if they follow this pattern.
 // Override manually below if needed:
-export const SHEET_TABS = [
-  "25 August",
-  "25 September",
-  "25 October",
-  "25 November",
-  "25 December",
-  "26 January",
-  "26 February",
-  "26 March",
-  "26 April",
-  "26 May",
-];
 
 // Column layout in your spreadsheet (0-indexed)
 // Based on the screenshot structure — adjust if your sheet differs
@@ -49,3 +37,5 @@ export const LAYOUT = {
     pocketTotal: 4,       // Pocket: Total Balance
   },
 };
+
+
