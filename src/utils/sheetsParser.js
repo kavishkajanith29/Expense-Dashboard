@@ -83,7 +83,7 @@ export function parseMonthData(table) {
   const pbMonthlySpending = parseCurrency(getCell(grid, 2, 4)); // E2
   const pbWithdrawal = parseCurrency(getCell(grid, 3, 2));    // C4
   const pbExpense = parseCurrency(getCell(grid, 3, 4));       // E4
-  const pbTx = extractTransactions(grid, 0, 1, 2, 3, 5);
+  const pbTx = extractTransactions(grid, 0, 1, 2, 3, 6);
 
   // ── Sampath Bank (cols 5-8) ──
   const sbBalance = parseCurrency(getCell(grid, 1, 7));
@@ -91,13 +91,13 @@ export function parseMonthData(table) {
   const sbMonthlySpending = parseCurrency(getCell(grid, 2, 9));
   const sbWithdrawal = parseCurrency(getCell(grid, 3, 7));
   const sbExpense = parseCurrency(getCell(grid, 3, 9));
-  const sbTx = extractTransactions(grid, 5, 6, 7, 8, 5);
+  const sbTx = extractTransactions(grid, 5, 6, 7, 8, 6);
 
   // ── Credit Card (cols 10-13) ──
   const ccTotalDue = parseCurrency(getCell(grid, 1, 11));
   const ccCreditAvail = parseCurrency(getCell(grid, 3, 11));
   const ccMonthlySpending = parseCurrency(getCell(grid, 2, 14));
-  const ccTxRaw = extractTransactions(grid, 10, 11, 12, 13, 5);
+  const ccTxRaw = extractTransactions(grid, 10, 11, 12, 13, 6);
   const ccTx = ccTxRaw.map(tx => ({
   ...tx,
   amount: -tx.amount // 🔁 invert value
@@ -107,7 +107,7 @@ export function parseMonthData(table) {
   const pmBalance = parseCurrency(getCell(grid, 1, 18));
   const pmTotalExpense = parseCurrency(getCell(grid, 2, 18));
   const pmTotalBalance = parseCurrency(getCell(grid, 3, 18));
-  const pmTx = extractTransactions(grid, 16, 17, 18, 19, 5);
+  const pmTx = extractTransactions(grid, 16, 17, 18, 19, 6);
 
   return {
     peoplesBank: {
