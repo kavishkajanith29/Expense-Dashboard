@@ -37,14 +37,14 @@ export default function SummaryCards({ data }) {
       <StatCard
         label="People's Bank"
         value={peoplesBank?.totalAmount}
-        sub={`Spending: ${formatLKR(peoplesBank?.monthlySpending)}`}
+        sub={`Spending: ${formatLKR(Math.abs(peoplesBank?.monthlySpending || 0))}`}
         icon={Landmark}
         accent="green"
       />
       <StatCard
         label="Sampath Bank"
         value={sampathBank?.totalAmount}
-        sub={`Spending: ${formatLKR(sampathBank?.monthlySpending)}`}
+         sub={`Spending: ${formatLKR(Math.abs(sampathBank?.monthlySpending || 0))}`}
         icon={Landmark}
         accent="blue"
       />
@@ -58,7 +58,7 @@ export default function SummaryCards({ data }) {
       <StatCard
         label="Pocket Balance"
         value={pocketMoney?.totalBalance}
-        sub={`Expenses: ${formatLKR(pocketMoney?.totalExpense)}`}
+        sub={`Expenses: ${formatLKR(Math.abs(pocketMoney?.totalExpense || 0))}`}
         icon={Wallet}
         accent={pocketMoney?.totalBalance < 0 ? 'red' : 'green'}
       />

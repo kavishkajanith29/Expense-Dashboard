@@ -82,7 +82,7 @@ export function parseMonthData(table) {
   const pbTotal = parseCurrency(getCell(grid, 2, 2));         // C2 (Total Amount)
   const pbMonthlySpending = parseCurrency(getCell(grid, 2, 4)); // E2
   const pbWithdrawal = parseCurrency(getCell(grid, 3, 2));    // C4
-  const pbExpense = parseCurrency(getCell(grid, 3, 4));       // E4
+  const pbExpense = parseCurrency(getCell(grid, 3, 2));       // E4
   const pbTx = extractTransactions(grid, 0, 1, 2, 3, 6);
 
   // ── Sampath Bank (cols 5-8) ──
@@ -90,12 +90,12 @@ export function parseMonthData(table) {
   const sbTotal = parseCurrency(getCell(grid, 2, 7));
   const sbMonthlySpending = parseCurrency(getCell(grid, 2, 9));
   const sbWithdrawal = parseCurrency(getCell(grid, 3, 7));
-  const sbExpense = parseCurrency(getCell(grid, 3, 9));
+  const sbExpense = parseCurrency(getCell(grid, 3, 7));
   const sbTx = extractTransactions(grid, 5, 6, 7, 8, 6);
 
   // ── Credit Card (cols 10-13) ──
-  const ccTotalDue = parseCurrency(getCell(grid, 1, 11));
-  const ccCreditAvail = parseCurrency(getCell(grid, 3, 11));
+  const ccTotalDue = parseCurrency(getCell(grid, 2, 12));
+  const ccCreditAvail = parseCurrency(getCell(grid, 3, 12));
   const ccMonthlySpending = parseCurrency(getCell(grid, 2, 14));
   const ccTxRaw = extractTransactions(grid, 10, 11, 12, 13, 6);
   const ccTx = ccTxRaw.map(tx => ({
